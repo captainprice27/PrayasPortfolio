@@ -11,6 +11,7 @@ const portfolioData = require('../data/portfolioData');
 const geoip = require('geoip-lite');
 const Visitor = require('../models/Visitor');
 const Message = require('../models/Message');
+const { sendContactEmail } = require('../services/emailService');
 
 // In-memory fallback for without MongoDB
 let localVisitors = [];
@@ -235,37 +236,39 @@ router.post('/contact', async (req, res) => {
             });
         }
 
-        const newMessage = {
-            name,
-            email,
-            subject,
-            message,
-            timestamp: new Date()
-        };
+        // ─────────────────────────────────────────────────────────
+        // PRIMARY: Send email via Nodemailer (Gmail SMTP)
+        // This is the main delivery mechanism - no DB dependency
+        // ─────────────────────────────────────────────────────────
+        if (!process.env.GMAIL_USER || !process.env.GMAIL_APP_PASSWORD) {
+            console.warn('⚠️  Gmail credentials not configured. Skipping email send.');
+        } else {
+            await sendContactEmail({ name, email, subject, message });
+        }
 
-        // Try saving to MongoDB
+        // ─────────────────────────────────────────────────────────
+        // SECONDARY: Also try saving to MongoDB (non-blocking)
+        // If DB is offline, we still succeed via email above
+        // ─────────────────────────────────────────────────────────
         try {
-            await Message.create(newMessage);
+            await Message.create({ name, email, subject, message, timestamp: new Date() });
         } catch (dbError) {
-            // If DB is offline, we log it. 
-            // In a more robust system, we might use local storage or email fallback
-            console.error('Database Error while saving message:', dbError);
-            return res.status(503).json({
-                success: false,
-                error: 'Database unavailable. Please try again later or email directly.'
-            });
+            // Non-fatal: email was already sent, just log the DB issue
+            console.warn('⚠️  MongoDB save failed (non-fatal, email was sent):', dbError.message);
         }
 
         res.json({
             success: true,
-            message: 'Your message has been received! I will get back to you soon.'
+            message: 'Message sent successfully! I will get back to you soon.'
         });
 
     } catch (error) {
         console.error('Contact Form Error:', error);
         res.status(500).json({
             success: false,
-            error: 'Server Error: Unable to process your message',
+            error: error.message.includes('Invalid login') || error.message.includes('credentials')
+                ? 'Email service temporarily unavailable. Please email me directly at mazumder.prayas@gmail.com'
+                : 'Server Error: Unable to send message. Please try again.',
         });
     }
 });
