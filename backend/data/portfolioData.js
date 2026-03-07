@@ -160,9 +160,9 @@ const portfolioData = {
     projects: [
         {
             id: 1,
-            PROJECT_TITLE: "Project One Title",
-            PROJECT_DESCRIPTION: `Developed an end-to-end security pipeline that identifies Android ransomware across 20+ families by transforming raw APK data into visual RGB feature maps for deep learning analysis. Using Python and TensorFlow, I engineered a Convolutional Neural Network (CNN) that achieved 86% accuracy and an 85.31 F1 score, optimized through a massive 90,000-combination hyperparameter search. The project is deployed as a full-stack Flask platform that supports batch APK uploads and provides real-time model inference with confidence score visualizations.`,
-            PROJECT_IMAGE: "/assets/projects/project-1.png", // Replace with project screenshot
+            PROJECT_TITLE: "Ransom Check",
+            PROJECT_DESCRIPTION: `Developed an end-to-end security pipeline that identifies Android ransomware across 20+ families by transforming raw APK data into visual RGB feature maps for deep learning analysis. Using Python and TensorFlow, I engineered a Convolutional Neural Network (CNN) that achieved 86% accuracy and an 85.31 F1 score.`,
+            PROJECT_IMAGE: "/assets/projects/project-1.png",
             TECHNOLOGIES_USED: ["Python", "TensorFlow", "Flask", "MongoDB", "JavaScript"],
             GITHUB_REPO_URL: "https://github.com/captainprice27/Ransom-Check",
             LIVE_DEMO_URL: "https://ransom-check.netlify.app/",
@@ -171,14 +171,13 @@ const portfolioData = {
         },
         {
             id: 2,
-            PROJECT_TITLE: "Project Two Title",
-            PROJECT_DESCRIPTION: `Description of your second project. What technologies did you use? 
-      What challenges did you overcome? What was the impact or result of this project?`,
+            PROJECT_TITLE: "RaptorDB",
+            PROJECT_DESCRIPTION: `RaptorDB is a lightweight, custom relational database engine written in C# and targeting .NET 10. It features a hand‑crafted lexer/parser, a disk‑based B+ Tree index, and Write‑Ahead Logging (WAL) for durability. Supports full CRUD operations, range queries, and the REPL is ready for local or cloud extensions.`,
             PROJECT_IMAGE: "/assets/projects/project-2.png",
-            TECHNOLOGIES_USED: ["Python", "Django", "PostgreSQL", "Docker"],
-            GITHUB_REPO_URL: "https://github.com/YOUR_USERNAME/project-2",
-            LIVE_DEMO_URL: "https://your-project-2-demo.com",
-            PROJECT_YEAR: "2024",
+            TECHNOLOGIES_USED: ["C#", "ASP.NET", "B+ Tree", "WAL"],
+            GITHUB_REPO_URL: "https://github.com/captainprice27/RaptorDB",
+            LIVE_DEMO_URL: "#",
+            PROJECT_YEAR: "2026",
             isFeatured: true,
         },
         {
