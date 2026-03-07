@@ -134,22 +134,21 @@ function Projects() {
       id: 1,
       PROJECT_TITLE: "Ransom Check",
       PROJECT_DESCRIPTION: "Developed an end-to-end security pipeline that identifies Android ransomware across 20+ families by transforming raw APK data into visual RGB feature maps for deep learning analysis. Using Python and TensorFlow, I engineered a Convolutional Neural Network (CNN) that achieved 86% accuracy.",
-      PROJECT_IMAGE: "/assets/projects/project-1.png",
       TECHNOLOGIES_USED: ["Python", "TensorFlow", "Flask", "MongoDB", "JavaScript"],
       GITHUB_REPO_URL: "https://github.com/captainprice27/Ransom-Check",
       LIVE_DEMO_URL: "https://ransom-check.netlify.app/",
       PROJECT_YEAR: "2025"
     },
-    {
-      id: 2,
-      PROJECT_TITLE: "Project Two Title",
-      PROJECT_DESCRIPTION: "Description of your second project. What technologies did you use? What challenges did you overcome? What was the impact or result of this project?",
-      PROJECT_IMAGE: "/assets/projects/project-2.png",
-      TECHNOLOGIES_USED: ["Python", "Django", "PostgreSQL", "Docker"],
-      GITHUB_REPO_URL: "#",
-      LIVE_DEMO_URL: "#",
-      PROJECT_YEAR: "2024"
-    },
+      {
+        id: 2,
+        PROJECT_TITLE: "RaptorDB",
+        PROJECT_DESCRIPTION: "RaptorDB is a lightweight, custom relational database engine written in C# and now targeting .NET 10. It features a hand‑crafted lexer/parser, a disk‑based B+ Tree index, and Write‑Ahead Logging for durability. All data is stored as plain files under a Databases/ folder, with optional path override via the RAPTOR_DB_PATH environment variable. The REPL supports full CRUD, range queries, BETWEEN, shorthand AND, and future‑planned features like network/TCP mode and cloud deployment. The project compiles cleanly with 0 warnings and is ready for local use or future cloud‑ready extensions (v3.x).",
+        PROJECT_IMAGE: "/assets/projects/project-2.png",
+        TECHNOLOGIES_USED: ["C#", "ASP.NET", "B+ Tree", "WAL"],
+        GITHUB_REPO_URL: "https://github.com/captainprice27/RaptorDB",
+        LIVE_DEMO_URL: "#",
+        PROJECT_YEAR: "2026"
+      },
     {
       id: 3,
       PROJECT_TITLE: "Project Three Title",
